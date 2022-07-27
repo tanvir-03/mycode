@@ -23,7 +23,7 @@ void fast(){
     ios_base::sync_with_stdio(0); cin.tie(0); cout.tie(0);
 }
 
-ll binexpo(ll b, ll c, ll d, ll ans){
+ll binexpo(ll b, ll c, ll d, ll ans){ ///(a^b)%mod
     ans %= d;
     while(c){
         if(c&1LL) ans = (ans*b)%d;
@@ -33,7 +33,7 @@ ll binexpo(ll b, ll c, ll d, ll ans){
     return ans;
 }
 ///another
-ll binexpo(ll a, ll b){
+ll binexpo(ll a, ll b){ ///(a^b)%mod
     ll ans = 1LL;
     while(b){
         if(b&1LL) ans = (ans*a)%mod;
@@ -43,14 +43,26 @@ ll binexpo(ll a, ll b){
     return ans;
 }
 
+ll binexpoMultiplication(ll a, ll b){ ///(a*b)%mod
+    ll ans = 0LL;
+    while(b){
+        if(b&1LL) ans = (ans+a)%mod;
+        a = (2LL*a)%mod;
+        b /= 2LL;
+    }
+    return ans;
+}
+
 int main(){
     fast();
-    int t=1, tc=0; //cin>>t;
+    int t=1, tc=0; cin>>t;
     while(t--){
         ll a, b, c, d;
-        while(cin>>a>>b>>c>>d){
-            if(a==0 && b==0 && c==0 && d==0) break;
-            cout<<binexpo(b,c,d,a)<<endll;
-        }
+        cin>>a>>b;
+        cout<<binexpoMultiplication(a,b)<<endll;
+//        while(cin>>a>>b>>c>>d){
+//            if(a==0 && b==0 && c==0 && d==0) break;
+//            cout<<binexpo(b,c,d,a)<<endll;
+//        }
     }
 }
